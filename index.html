@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CompostKit — Greens, Browns, Black Gold</title><meta name="description" content="Balance greens and browns, size your bin, plan turning and harvest finished compost. Free, no signup, works offline after load.">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f7efe2;color:#2b1d12}
+:root{--ink:#2b1d12;--paper:#fbf5e9;--terra:#b4552d;--bronze:#9a6a2f;--amber:#d9932c;--leaf:#5a6b2f;--dark:#241407}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.02;margin:0}
+button,input,select{font:inherit}button{cursor:pointer}
+#intro{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 35%,#6b3a16,#241407 70%);color:#fbf5e9;display:grid;place-items:center;text-align:center;transition:opacity .6s,visibility .6s}
+#intro.gone{opacity:0;visibility:hidden}
+.intro-logo{font-size:64px;animation:rise 1s ease both}.intro-title{font-family:Fraunces,serif;font-size:clamp(44px,9vw,92px);font-weight:800;animation:rise 1s .15s ease both}
+.intro-sub{letter-spacing:.28em;text-transform:uppercase;color:#e8c48a;animation:rise 1s .3s ease both}
+.intro-bar{width:220px;height:4px;background:#ffffff33;margin:26px auto;border-radius:9px;overflow:hidden}.intro-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),#f3d39a);animation:fill 2.4s ease forwards}
+@keyframes fill{to{width:100%}}@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+header{position:sticky;top:0;z-index:20;background:#241407f2;color:#fbf5e9;backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;gap:16px}
+.logo{font-family:Fraunces,serif;font-size:28px;font-weight:800}.logo span{color:var(--amber)}
+nav{display:flex;gap:14px;flex-wrap:wrap}nav a{color:#f3dcc0;text-decoration:none;font-weight:600;font-size:14px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:78vh}
+.hero-copy{padding:8vh 6vw;background:linear-gradient(160deg,#fbf5e9,#f1dfc2)}
+.eyebrow{letter-spacing:.26em;text-transform:uppercase;color:var(--terra);font-weight:800;font-size:12px}
+.hero h1{font-size:clamp(48px,7vw,92px);margin:16px 0}.hero h1 em{color:var(--terra)}
+.lede{font-size:19px;line-height:1.65;color:#5b4630;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}.stat{background:#fffaf0;border:1px solid #e4cda6;border-radius:18px;padding:16px;box-shadow:0 12px 30px #7a4a1c18}
+.stat b{font-family:Fraunces,serif;font-size:30px;display:block}.stat small{color:#7a6248}
+.hero-img{position:relative;overflow:hidden;min-height:480px}.hero-img img{width:100%;height:100%;object-fit:cover;animation:ken 18s ease-in-out infinite alternate}
+@keyframes ken{from{transform:scale(1)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+.hero-card{position:absolute;left:22px;bottom:22px;right:22px;background:#241407d9;color:#fbf5e9;border-radius:20px;padding:18px;backdrop-filter:blur(8px)}
+.strata{display:flex;height:18px}.strata i{flex:1}.strata i:nth-child(1){background:#5a6b2f}.strata i:nth-child(2){background:#d9932c}.strata i:nth-child(3){background:#b4552d}.strata i:nth-child(4){background:#4a2c14}.strata i:nth-child(5){background:#241407}
+.band{padding:72px 6vw}.band.alt{background:#efe0c6}.band.dark{background:var(--dark);color:#fbf5e9}
+.band h2{font-size:clamp(34px,5vw,58px);margin:10px 0 12px}.helper{color:#6d5439;line-height:1.65;max-width:760px}.dark .helper{color:#e5cda9}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.chip{border:1px solid #c99b62;background:#fffaf0;border-radius:999px;padding:10px 16px;font-weight:700}.chip.on{background:var(--terra);color:white;border-color:var(--terra)}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.card{background:var(--paper);border:1px solid #e0c69d;border-radius:24px;padding:24px;box-shadow:0 18px 40px #6b3a1618;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 110px 38px;gap:10px;margin:10px 0;align-items:center}
+select,input[type=number],input[type=date],input[type=text]{width:100%;padding:12px;border:1px solid #cdb28a;border-radius:12px;background:white;color:var(--ink)}
+label{font-weight:700;font-size:14px;display:block;margin:14px 0 6px}
+.btn{background:var(--terra);color:white;border:0;border-radius:999px;padding:12px 20px;font-weight:800}.btn.ghost{background:transparent;color:var(--terra);border:1px solid var(--terra)}
+.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid #cdb28a;background:white;font-size:18px}
+.meter{height:18px;border-radius:99px;background:linear-gradient(90deg,#7a9a3a 0 28%,#d9932c 28% 52%,#8a5a2b 52% 100%);position:relative;margin:18px 0 8px}
+.needle{position:absolute;top:-7px;width:5px;height:32px;background:#241407;border-radius:9px;transition:left .5s}
+.big{font-family:Fraunces,serif;font-size:64px;line-height:1}.verdict{font-size:22px;font-weight:800;color:var(--terra)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px dashed #d8bd92}.kv b{text-align:right}
+.layers{border-radius:20px;overflow:hidden;border:1px solid #c99b62}.layer{padding:14px 18px;color:white;font-weight:800;display:flex;justify-content:space-between;transition:all .4s}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.guide,.proj{background:var(--paper);color:var(--ink);border:1px solid #e0c69d;border-radius:20px;padding:20px}.guide p,.proj p{color:#6d5439;line-height:1.6}
+.check{display:flex;gap:12px;align-items:flex-start;background:#fffaf0;border:1px solid #e0c69d;border-radius:16px;padding:14px;margin:10px 0;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--terra)}
+.progress{height:12px;background:#e8d5b5;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--amber));transition:width .4s}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}.split img{width:100%;height:100%;min-height:360px;object-fit:cover;border-radius:24px;animation:ken 20s ease-in-out infinite alternate}
+.quizopt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px;border-radius:14px;border:1px solid #cdb28a;background:white;font-weight:700}
+.quizopt.right{background:#e4efc8}.quizopt.wrong{background:#f6d2c4}
+#coach{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:#241407;color:#fbf5e9;border-radius:20px;padding:20px;max-width:520px;width:calc(100% - 32px);box-shadow:0 24px 60px #0006;display:none}
+footer{background:#180d03;color:#d9bd94;padding:44px 6vw;line-height:1.7}
+.reveal{opacity:0;transform:translateY(24px);transition:all .7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.hero,.grid,.split{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}nav{display:none}.big{font-size:50px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="intro" role="button" aria-label="Skip intro"><div><div class="intro-logo"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#d9932c" stroke-width="1.6"><path d="M12 21c-5-2-8-6-8-12V4h5c6 0 10 3 11 9-1 5-4 8-8 8Z"/><path d="M12 21C12 15 15 10 20 6"/></svg></div><div class="intro-title">CompostKit</div><div class="intro-sub">Greens · Browns · Black Gold</div><div class="intro-bar"><i></i></div><div>Tap to skip</div></div></div>
+<header><div class="logo">Compost<span>Kit</span></div><nav><a href="#balance">Balance</a><a href="#bin">Bin planner</a><a href="#care">Care</a><a href="#trouble">Troubleshoot</a><a href="#guides">Guides</a></nav></header>
+<section class="hero"><div class="hero-copy"><div class="eyebrow">Kitchen waste, turned to soil</div><h1>Greens, browns,<br><em>black gold.</em></h1>
+<p class="lede">Compost fails for two simple reasons: too many wet greens, or too many dry browns. Add what you have, see the balance instantly, and get the exact fix in kilograms — no smell, no guesswork.</p>
+<div class="stats"><div class="stat"><b id="statCN">36 : 1</b><small>carbon to nitrogen</small></div><div class="stat"><b id="statMoist">51%</b><small>moisture</small></div><div class="stat"><b id="statMass">4.0 kg</b><small>in this pile</small></div></div>
+<p class="helper">Plain words: aim for about <b>30 parts carbon to 1 part nitrogen</b> and moisture like a wrung-out sponge, roughly 40–60%.</p></div>
+<div class="hero-img"><img src="compostkit-hero.webp" alt="Hands layering greens and dry leaves into a terracotta compost pot" onerror="this.style.display='none'"><div class="hero-card"><b>Today's layer cake</b><div id="heroLayers" style="margin-top:8px;color:#e8c48a">Greens for nitrogen · browns for carbon and air</div></div></div></section>
+<div class="strata"><i></i><i></i><i></i><i></i><i></i></div>
+
+<section class="band" id="balance"><div class="eyebrow">Layer 01 · The balance</div><h2>What is going in the pile?</h2>
+<p class="helper">Pick a starting pile, then change any material or weight. CompostKit works out the carbon-to-nitrogen ratio from dry matter, estimates moisture and loose volume, and tells you exactly what to add.</p>
+<div class="chips" id="presetChips"></div>
+<div class="grid"><div class="card reveal"><h3>Your ingredients</h3><div id="rows"></div>
+<button class="btn ghost" id="addRow">+ Add material</button> <button class="btn" id="copyBtn">Copy pile plan</button>
+<p class="helper" id="copyMsg"></p><div class="layers" id="layerCake" style="margin-top:18px"></div></div>
+<div class="card reveal"><div class="eyebrow">The verdict</div><div class="big"><span id="rCN">36</span><small style="font-size:26px"> : 1</small></div>
+<div class="meter"><div class="needle" id="needle"></div></div><div style="display:flex;justify-content:space-between;font-size:12px;color:#7a6248"><span>too green</span><span>ideal 25–35</span><span>too brown</span></div>
+<p class="verdict" id="rVerdict">A little brown</p><p class="helper" id="rFix"></p>
+<div class="kv"><span>Total mass</span><b id="rMass"></b></div><div class="kv"><span>Moisture</span><b id="rMoist"></b></div>
+<div class="kv"><span>Loose volume</span><b id="rVol"></b></div><div class="kv"><span>Finished compost (about 40%)</span><b id="rYield"></b></div>
+<div class="kv"><span>Greens : browns by mass</span><b id="rGB"></b></div></div></div></section>
+
+<section class="band alt" id="bin"><div class="eyebrow">Layer 02 · The bin</div><h2>How big a bin do you need?</h2>
+<p class="helper">A home fills a bin faster than most people expect. Tell us the household and the method; we size the bin for one full cycle and date the turning days.</p>
+<div class="grid"><div class="card reveal">
+<label for="inPeople">People in the home</label><input type="number" id="inPeople" value="4" min="1" max="20">
+<label for="inMethod">Method</label><select id="inMethod"><option value="hot">Hot pile — fastest, needs turning</option><option value="cold">Cold pile — slow and easy</option><option value="vermi">Vermicompost — worms do the work</option></select>
+<label for="inStart">Start date</label><input type="date" id="inStart">
+<label for="inDays">Days before you stop adding (fill period)</label><input type="number" id="inDays" value="45" min="7" max="180">
+</div><div class="card reveal"><div class="eyebrow">Your setup</div>
+<div class="kv"><span>Kitchen greens per day</span><b id="bGreens"></b></div><div class="kv"><span>Browns to keep ready per day</span><b id="bBrowns"></b></div>
+<div class="kv"><span>Total over the fill period</span><b id="bTotal"></b></div><div class="kv"><span>Bin size to buy</span><b id="bBin"></b></div>
+<div class="kv"><span>Expected harvest</span><b id="bHarvest"></b></div><div class="kv"><span>Ready in about</span><b id="bWeeks"></b></div>
+<p class="helper" id="bSchedule"></p></div></div></section>
+
+<section class="band dark" id="care"><div class="eyebrow">Layer 03 · The care</div><h2>Small habits, sweet-smelling pile</h2>
+<div class="split"><div><div id="checkList"></div><p id="checkMsg" style="color:#e8c48a;font-weight:700"></p><div class="progress"><i id="checkBar" style="width:0%"></i></div></div>
+<div><img src="compostkit-flatlay.webp" alt="Terracotta bowls of greens, dry leaves, coir, newspaper and finished compost" onerror="this.style.display='none'"></div></div></section>
+
+<section class="band" id="trouble"><div class="eyebrow">Layer 04 · The rescue</div><h2>Something smells off?</h2>
+<p class="helper">Choose what you see or smell. Almost every compost problem is air, water, or balance — and all three are fixable today.</p>
+<div class="grid"><div class="card reveal"><label for="inSymptom">What is happening?</label><select id="inSymptom"></select>
+<p class="verdict" id="tCause"></p><p class="helper" id="tFix"></p></div>
+<div class="card reveal"><h3>Save this pile</h3><label for="pileName">Pile name</label><input type="text" id="pileName" placeholder="e.g. Balcony pot, started December">
+<button class="btn" id="savePile" style="margin-top:14px">Save pile</button> <button class="btn ghost" id="eraseBtn">Erase saved data</button>
+<div id="savedList" style="margin-top:16px"></div></div></div></section>
+
+<section class="band alt"><div class="eyebrow">Layer 05 · The quiz</div><h2>Green or brown?</h2>
+<p class="helper">Six quick questions. Best score is remembered on this device.</p>
+<div class="card reveal" style="max-width:760px"><p id="quizQ" style="font-weight:800;font-size:19px"></p><div id="quizOpts"></div><p id="quizMsg" class="helper"></p>
+<button class="btn" id="quizNext">Next question</button> <span id="quizScore" style="font-weight:800"></span></div></section>
+
+<section class="band" id="guides"><div class="eyebrow">Layer 06 · The guides</div><h2>Good to know</h2><div class="cards" id="guideGrid"></div></section>
+<footer><b style="color:#fbf5e9">CompostKit</b> — ratios are well-established composting estimates; your materials vary, so trust your nose and the sponge test too. Keep meat, dairy, oils and pet waste out of a home pile. Everything is stored only in your browser (localStorage), no account, no tracking.</footer>
+<div id="coach"><div class="eyebrow" id="coachStep">Tip 1 of 3</div><p id="coachText" style="line-height:1.6"></p><button class="btn" id="coachNext">Next tip</button> <button class="btn ghost" id="coachDismiss" style="color:#f3dcc0;border-color:#f3dcc0">Got it</button></div>
+<script>
+const MAT={
+ veg:{n:'Vegetable scraps',cn:15,moist:80,dens:.60,type:'green',c:'#5a6b2f'},
+ fruit:{n:'Fruit peels',cn:20,moist:80,dens:.55,type:'green',c:'#8a9a3a'},
+ coffee:{n:'Coffee grounds',cn:20,moist:60,dens:.50,type:'green',c:'#4a2c14'},
+ grass:{n:'Fresh grass clippings',cn:20,moist:75,dens:.35,type:'green',c:'#6b7f35'},
+ tea:{n:'Used tea leaves',cn:25,moist:70,dens:.45,type:'green',c:'#7a5a2b'},
+ dung:{n:'Cow dung (fresh)',cn:18,moist:75,dens:.70,type:'green',c:'#6b4a26'},
+ leaves:{n:'Dry leaves',cn:60,moist:10,dens:.12,type:'brown',c:'#b4552d'},
+ news:{n:'Shredded newspaper',cn:170,moist:5,dens:.08,type:'brown',c:'#a98a5f'},
+ card:{n:'Shredded cardboard',cn:350,moist:5,dens:.10,type:'brown',c:'#9a6a2f'},
+ coir:{n:'Coconut coir / cocopeat',cn:80,moist:15,dens:.15,type:'brown',c:'#8a4f24'},
+ straw:{n:'Straw / dry grass',cn:80,moist:10,dens:.10,type:'brown',c:'#d9932c'},
+ dust:{n:'Sawdust (untreated)',cn:300,moist:10,dens:.20,type:'brown',c:'#c49a62'}};
+const PRESETS=[
+ {n:'Balcony pot',rows:[['veg',2],['leaves',1],['coffee',.5],['news',.5]]},
+ {n:'Family bin',rows:[['veg',5],['fruit',2],['leaves',4],['card',1]]},
+ {n:'Leaf-fall rescue',rows:[['leaves',6],['grass',3],['veg',2]]},
+ {n:'Coffee corner',rows:[['coffee',3],['news',1],['leaves',2],['veg',1]]}];
+const CHECKS=['Chop scraps small — thumb-size breaks down far faster','Every green layer gets a brown blanket on top','Squeeze test weekly: damp sponge, not dripping','Turn or fork the pile to let air back in','Keep a dry-browns stash beside the bin, always ready','No meat, dairy, oil or pet waste in a home pile','Cover with a lid or old sack to hold moisture','Harvest from the bottom; return big bits to the pile'];
+const TROUBLE=[
+ ['It smells sour or like ammonia','Too many greens, not enough air','Fork in dry leaves or shredded cardboard (about 1 kg browns per 2 kg greens), turn the pile, and pause wet scraps for two days.'],
+ ['It is dry and nothing is happening','Too many browns, not enough water or nitrogen','Add fresh greens and water slowly until a squeezed handful feels like a wrung sponge. Aim back toward 30:1.'],
+ ['Fruit flies everywhere','Exposed fruit on the surface','Bury fresh scraps under 5 cm of browns every time and keep the lid closed. A vinegar trap nearby helps for a week.'],
+ ['It is slimy and compacted','Too wet, particles too fine','Mix in coarse browns — dry leaves, straw, torn cardboard — to rebuild air pockets. Stop watering.'],
+ ['Ants have moved in','The pile is too dry','Water evenly and turn. Ants leave a properly damp, active pile on their own.'],
+ ['It never heats up','Pile too small or too brown','Hot composting needs roughly a cubic metre and a near-30:1 mix. Smaller piles still compost, just slowly — that is fine.']];
+const QUIZ=[
+ ['Coffee grounds are a…',['Green (nitrogen)','Brown (carbon)','Neither — keep out'],0,'Dark, but nitrogen-rich: coffee grounds count as a green at about 20:1.'],
+ ['Dry leaves are a…',['Green','Brown','Neutral filler'],1,'Dry leaves are a classic brown, around 60:1.'],
+ ['The ideal carbon-to-nitrogen target is about…',['5:1','30:1','200:1'],1,'Around 25–35:1 keeps microbes fed and the pile sweet.'],
+ ['A sour ammonia smell usually means…',['Too many browns','Too many greens / no air','It is finished'],1,'Add browns and turn for air.'],
+ ['Which should stay out of a home pile?',['Egg shells','Banana peel','Meat and dairy'],2,'Meat and dairy attract pests and smell in home systems.'],
+ ['Finished compost looks and smells like…',['Sour and slimy','Dark, crumbly, earthy','Bright green'],1,'Dark, crumbly and earthy — black gold.']];
+const GUIDES=[
+ ['The sponge test','Squeeze a handful from the middle. A drop or two of water is perfect. Dripping means add browns; dusty means water slowly.'],
+ ['Why browns matter','Browns are not filler. Their carbon feeds microbes and their coarse structure holds the air pockets that stop smells.'],
+ ['Balcony composting','A 40–60 litre pot with drainage, a browns stash and weekly forking handles a small flat. Harvest every 2–3 months.'],
+ ['Eggshells and ash','Crushed eggshells add calcium slowly. A little wood ash is fine; a lot makes the pile alkaline and slows it down.'],
+ ['When is it ready?','Dark, crumbly, earthy, and you cannot recognise the ingredients. Cure it two extra weeks before using on seedlings.'],
+ ['Using finished compost','Mix 1 part compost to 3 parts soil for pots, or spread 2–3 cm over beds. It feeds soil life, not just plants.']];
+let state={checks:[],piles:[{name:'Balcony pot (sample)',cn:36,mass:4},{name:'Terrace bin (sample)',cn:29,mass:12}],best:0,seen:false};
+try{const s=localStorage.getItem('compostkit_v1');if(s)state=Object.assign(state,JSON.parse(s));}catch(e){}
+function save(){try{localStorage.setItem('compostkit_v1',JSON.stringify(state));}catch(e){}}
+const $=id=>document.getElementById(id);
+let rows=PRESETS[0].rows.map(r=>({m:r[0],kg:r[1]}));
+let curPreset=0,lastCalc=null;
+function fmt(n,d=1){return Number(n).toFixed(d)}
+function renderPresets(){$('presetChips').innerHTML=PRESETS.map((p,i)=>'<button class="chip'+(i===curPreset?' on':'')+'" data-preset="'+i+'">'+p.n+'</button>').join('');
+ document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{curPreset=+b.dataset.preset;rows=PRESETS[curPreset].rows.map(r=>({m:r[0],kg:r[1]}));renderPresets();renderRows();calc();});}
+function renderRows(){$('rows').innerHTML=rows.map((r,i)=>'<div class="row"><select data-mat="'+i+'" aria-label="Material">'+Object.keys(MAT).map(k=>'<option value="'+k+'"'+(k===r.m?' selected':'')+'>'+MAT[k].n+' ('+MAT[k].type+', '+MAT[k].cn+':1)</option>').join('')+'</select><input type="number" data-kg="'+i+'" value="'+r.kg+'" min="0" step="0.1" aria-label="Kilograms"><button class="iconbtn" data-del="'+i+'" aria-label="Remove">×</button></div>').join('');
+ document.querySelectorAll('[data-mat]').forEach(s=>s.onchange=()=>{rows[+s.dataset.mat].m=s.value;calc();});
+ document.querySelectorAll('[data-kg]').forEach(s=>s.oninput=()=>{rows[+s.dataset.kg].kg=Math.max(0,parseFloat(s.value)||0);calc();});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(rows.length>1){rows.splice(+b.dataset.del,1);renderRows();calc();}});}
+function calc(){let C=0,N=0,mass=0,water=0,vol=0,green=0,brown=0;
+ rows.forEach(r=>{const m=MAT[r.m],dry=r.kg*(1-m.moist/100),c=dry*.45;C+=c;N+=c/m.cn;mass+=r.kg;water+=r.kg*m.moist/100;vol+=r.kg/m.dens;if(m.type==='green')green+=r.kg;else brown+=r.kg;});
+ const cn=N>0?C/N:0,moist=mass>0?water/mass*100:0;
+ lastCalc={cn,mass,moist,vol,green,brown};
+ $('rCN').textContent=fmt(cn,0);$('statCN').textContent=fmt(cn,0)+' : 1';$('statMoist').textContent=fmt(moist,0)+'%';$('statMass').textContent=fmt(mass,1)+' kg';
+ $('rMass').textContent=fmt(mass,1)+' kg';$('rMoist').textContent=fmt(moist,0)+'%'+(moist>=40&&moist<=60?' — sponge-perfect':moist<40?' — a bit dry':' — a bit wet');
+ $('rVol').textContent=fmt(vol,0)+' litres';$('rYield').textContent=fmt(mass*.4,1)+' kg';
+ $('rGB').textContent=fmt(green,1)+' kg : '+fmt(brown,1)+' kg';
+ $('needle').style.left='calc('+Math.max(0,Math.min(100,(cn-5)/75*100))+'% - 2px)';
+ let verdict,fix;
+ if(cn<20){verdict='Too green — expect smells';const x=(30*N-C)/(.405-30*.00675);fix='Stir in about '+fmt(Math.max(0,x),1)+' kg of dry leaves (or shredded cardboard) to land near 30:1, then fork the pile for air.';}
+ else if(cn<=35){verdict='Balanced — black gold in the making';fix='This mix sits in the sweet spot. Keep it sponge-damp, blanket every green layer with browns, and turn weekly.';}
+ else if(cn<=45){verdict='A little brown — slow but safe';const x=(C-30*N)/(.18-.09);fix='Add about '+fmt(Math.max(0,x),1)+' kg of vegetable scraps (or fresh grass) to reach 30:1 and wake the pile up.';}
+ else{verdict='Far too brown — it will just sit there';const x=(C-30*N)/.09;fix='This needs roughly '+fmt(Math.max(0,x),1)+' kg of fresh greens to reach 30:1. Add them in layers with water.';}
+ $('rVerdict').textContent=verdict;$('rFix').textContent=fix;
+ $('layerCake').innerHTML=rows.filter(r=>r.kg>0).map(r=>'<div class="layer" style="background:'+MAT[r.m].c+'"><span>'+MAT[r.m].n+'</span><span>'+fmt(r.kg,1)+' kg</span></div>').join('');
+ $('heroLayers').textContent=fmt(green,1)+' kg greens · '+fmt(brown,1)+' kg browns · '+verdict;
+}
+$('addRow').onclick=()=>{rows.push({m:'leaves',kg:1});renderRows();calc();};
+$('copyBtn').onclick=()=>{const t='CompostKit pile plan\n'+rows.map(r=>'- '+MAT[r.m].n+': '+r.kg+' kg').join('\n')+'\nC:N '+fmt(lastCalc.cn,0)+':1 · moisture '+fmt(lastCalc.moist,0)+'% · '+$('rVerdict').textContent+'\n'+$('rFix').textContent;
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t);$('copyMsg').textContent='Pile plan copied — paste it anywhere.';};
+function bin(){const people=Math.max(1,parseFloat($('inPeople').value)||1),days=Math.max(1,parseFloat($('inDays').value)||45),method=$('inMethod').value;
+ const greens=people*.2,browns=greens*.5,total=(greens+browns)*days,litres=total/.35;
+ const sizes=[40,60,80,120,160,200,300,400];const binSize=sizes.find(s=>s>=litres)||Math.ceil(litres/100)*100;
+ const weeks=method==='hot'?6:method==='vermi'?10:16;
+ $('bGreens').textContent=fmt(greens,1)+' kg/day';$('bBrowns').textContent=fmt(browns,1)+' kg/day';
+ $('bTotal').textContent=fmt(total,0)+' kg';$('bBin').textContent=binSize+' litres'+(binSize>=160?' (two bins work better)':'');
+ $('bHarvest').textContent=fmt(total*.4,0)+' kg finished compost';$('bWeeks').textContent=weeks+' weeks ('+method+')';
+ const start=$('inStart').value?new Date($('inStart').value+'T00:00:00'):new Date();
+ const fmtD=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+ if(method==='vermi'){$('bSchedule').textContent='Worms dislike turning — feed little and often, keep bedding damp, harvest from '+fmtD(new Date(start.getTime()+weeks*7*864e5))+'.';}
+ else{const every=method==='hot'?3:14;const dates=[1,2,3].map(i=>fmtD(new Date(start.getTime()+i*every*864e5)));
+ $('bSchedule').textContent='Turn every '+every+' days — first turns: '+dates.join(', ')+'. Earliest harvest around '+fmtD(new Date(start.getTime()+weeks*7*864e5))+'.';}}
+['inPeople','inDays','inMethod','inStart'].forEach(id=>$(id).addEventListener('input',bin));
+$('inStart').value=new Date().toISOString().slice(0,10);
+function renderChecks(){$('checkList').innerHTML=CHECKS.map((c,i)=>'<label class="check"><input type="checkbox" data-check="'+i+'"'+(state.checks.includes(i)?' checked':'')+'><span>'+c+'</span></label>').join('');
+ document.querySelectorAll('[data-check]').forEach(b=>b.onchange=()=>{const i=+b.dataset.check;state.checks=b.checked?[...new Set([...state.checks,i])]:state.checks.filter(x=>x!==i);save();renderChecks();});
+ $('checkBar').style.width=(state.checks.length/CHECKS.length*100)+'%';
+ $('checkMsg').textContent=state.checks.length+' of '+CHECKS.length+' habits in place'+(state.checks.length===CHECKS.length?' — your pile is in good hands.':'');}
+$('inSymptom').innerHTML=TROUBLE.map((t,i)=>'<option value="'+i+'">'+t[0]+'</option>').join('');
+function trouble(){const t=TROUBLE[+$('inSymptom').value];$('tCause').textContent=t[1];$('tFix').textContent=t[2];}
+$('inSymptom').addEventListener('input',trouble);
+function renderPiles(){$('savedList').innerHTML=state.piles.map((p,i)=>'<div class="proj" style="margin:10px 0"><b>'+p.name+'</b><p>'+fmt(p.cn,0)+' : 1 · '+fmt(p.mass,1)+' kg · about '+fmt(p.mass*.4,1)+' kg finished</p><button class="btn ghost" data-pile-del="'+i+'">Remove</button></div>').join('')||'<p class="helper">No saved piles yet.</p>';
+ document.querySelectorAll('[data-pile-del]').forEach(b=>b.onclick=()=>{state.piles.splice(+b.dataset.pileDel,1);save();renderPiles();});}
+$('savePile').onclick=()=>{const name=$('pileName').value.trim()||'My pile';state.piles.unshift({name,cn:Math.round(lastCalc.cn),mass:+fmt(lastCalc.mass,1)});save();renderPiles();$('pileName').value='';};
+let eraseArm=false;$('eraseBtn').onclick=()=>{if(!eraseArm){eraseArm=true;$('eraseBtn').textContent='Tap again to erase';return;}
+ state={checks:[],piles:[],best:0,seen:true};save();renderChecks();renderPiles();$('eraseBtn').textContent='Erase saved data';eraseArm=false;};
+let qi=0,qScore=0,qAnswered=false;
+function renderQuiz(){const q=QUIZ[qi];qAnswered=false;$('quizQ').textContent='Q'+(qi+1)+'. '+q[0];$('quizMsg').textContent='';
+ $('quizOpts').innerHTML=q[1].map((o,i)=>'<button class="quizopt" data-opt="'+i+'">'+o+'</button>').join('');
+ $('quizScore').textContent='Score '+qScore+' / '+QUIZ.length+' · Best '+state.best;
+ document.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{if(qAnswered)return;qAnswered=true;const i=+b.dataset.opt;
+  if(i===q[2]){qScore++;b.classList.add('right');}else{b.classList.add('wrong');document.querySelector('[data-opt="'+q[2]+'"]').classList.add('right');}
+  $('quizMsg').textContent=q[3];$('quizScore').textContent='Score '+qScore+' / '+QUIZ.length+' · Best '+state.best;});}
+$('quizNext').onclick=()=>{if(qi<QUIZ.length-1){qi++;renderQuiz();}
+ else{state.best=Math.max(state.best,qScore);save();$('quizQ').textContent='Quiz complete';$('quizOpts').innerHTML='';
+ $('quizMsg').textContent='You scored '+qScore+' of '+QUIZ.length+'. '+(qScore>=5?'Compost natural.':qScore>=3?'Solid instincts — the pile will teach the rest.':'Start with the guides below, then try again.');
+ $('quizScore').textContent='Best '+state.best;qi=0;qScore=0;$('quizNext').textContent='Play again';}};
+$('guideGrid').innerHTML=GUIDES.map(g=>'<div class="guide reveal"><h3>'+g[0]+'</h3><p>'+g[1]+'</p></div>').join('');
+const TIPS=['Add what you actually have — CompostKit weighs the balance for you.','The fix line gives kilograms, not vague advice. Follow it, then re-check.','Size the bin before you buy it, and date your turning days.'];let tip=0;
+function coach(){$('coachStep').textContent='Tip '+(tip+1)+' of 3';$('coachText').textContent=TIPS[tip];}
+$('coachNext').onclick=()=>{if(tip<2){tip++;coach();}else dismissCoach();};
+function dismissCoach(){$('coach').style.display='none';state.seen=true;save();}
+$('coachDismiss').onclick=dismissCoach;
+function endIntro(){$('intro').classList.add('gone');if(!state.seen){$('coach').style.display='block';coach();}}
+$('intro').addEventListener('click',endIntro);
+setTimeout(endIntro,state.seen?900:2600);
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+renderPresets();renderRows();calc();bin();renderChecks();trouble();renderPiles();renderQuiz();
+</script></body></html>
