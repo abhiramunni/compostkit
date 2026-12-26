@@ -1,0 +1,7 @@
+CompostKit file manifest
+index.html — the whole app
+compostkit-hero.webp / compostkit-flatlay.webp — AI-generated warm editorial photos
+favicon.svg, 404.html, robots.txt, sitemap.xml, .nojekyll — site plumbing
+qa-test.js — 47-assertion jsdom QA
+README.md + topic docs — guides
+LICENSE — MIT
